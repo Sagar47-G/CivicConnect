@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Portal — CivicConnect</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-icon">CC</span>
+        <span>CivicConnect Admin</span>
+      </a>
+      <div class="nav-links">
+        <div class="nav-user">
+          <span id="adminNameLabel">Loading...</span>
+          <span class="role-pill admin">Administrator</span>
+        </div>
+        <a href="/dashboard.html" class="btn btn-outline btn-sm">Resident View</a>
+        <button type="button" class="btn btn-outline btn-sm" id="changePasswordBtn">Change Password</button>
+        <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-body">
+    <div class="admin-header-row">
+      <div>
+        <h1 style="margin: 0 0 4px; font-size: 1.6rem;">Complaint Review &amp; Resolution Management</h1>
+        <p style="margin: 0; color: var(--text-muted);">
+          Review resident complaints, attach resolution proof photos, and export summary reports.
+        </p>
+      </div>
+      <div class="report-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn">Export CSV</button>
+        <button type="button" class="btn btn-primary btn-sm" id="printReportBtn">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="label">Total Complaints</div>
+        <div class="value" id="adminTotal">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Pending Review</div>
+        <div class="value" id="adminPending" style="color: var(--pending-text);">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">In Progress</div>
+        <div class="value" id="adminProgress" style="color: var(--progress-text);">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Resolved</div>
+        <div class="value" id="adminResolved" style="color: var(--resolved-text);">0</div>
+      </div>
+    </div>
+
+    <section class="analytics-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+        <h2 style="margin: 0; font-size: 1.08rem;">Analytics &amp; Ward Summary</h2>
+        <span id="resolutionRateLabel" class="role-pill">Resolution Rate: 0%</span>
+      </div>
+      <div class="analytics-grid">
+        <div>
+          <h3 style="margin: 0 0 10px; font-size: 0.92rem; color: var(--text-muted);">Issues by Category</h3>
+          <div id="categoryBars" class="bar-list"></div>
+        </div>
+        <div>
+          <h3 style="margin: 0 0 10px; font-size: 0.92rem; color: var(--text-muted);">Ward-Wise Summary</h3>
+          <table class="ward-table">
+            <thead>
+              <tr>
+                <th>Ward / Area</th>
+                <th>Total</th>
+                <th>Open</th>
+                <th>Resolved</th>
+              </tr>
+            </thead>
+            <tbody id="wardSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="priority-strip" id="priorityStrip">
+      <button type="button" class="priority-chip active" data-priority="">All Priorities</button>
+      <button type="button" class="priority-chip" data-priority="Critical">Critical (<span id="countCritical">0</span>)</button>
+      <button type="button" class="priority-chip" data-priority="High">High (<span id="countHigh">0</span>)</button>
+      <button type="button" class="priority-chip" data-priority="Medium">Medium (<span id="countMedium">0</span>)</button>
+      <button type="button" class="priority-chip" data-priority="Low">Low (<span id="countLow">0</span>)</button>
+    </div>
+
+    <div class="filter-bar">
+      <input type="search" id="adminSearch" class="form-control" placeholder="Search tracking code, title, location, or description...">
+      <select id="adminStatusFilter" class="form-control">
+        <option value="">All Statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+      <select id="adminCategoryFilter" class="form-control">
+        <option value="">All Categories</option>
+        <option value="Damaged Roads">Damaged Roads</option>
+        <option value="Garbage Overflow">Garbage Overflow</option>
+        <option value="Water Leakage">Water Leakage</option>
+        <option value="Blocked Drainage">Blocked Drainage</option>
+        <option value="Broken Streetlights">Broken Streetlights</option>
+        <option value="Other Civic Issue">Other Civic Issue</option>
+      </select>
+      <select id="adminPriorityFilter" class="form-control">
+        <option value="">All Priorities</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <select id="adminSortOrder" class="form-control">
+        <option value="priority" selected>Sort: Priority (Critical → Low)</option>
+        <option value="newest">Sort: Newest First</option>
+      </select>
+      <button type="button" class="btn btn-outline" id="refreshAdminBtn">Refresh</button>
+    </div>
+
+    <div id="adminComplaintsContainer" class="complaint-list"></div>
+  </main>
+
+  <!-- Admin Review & Status Update Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="adminModalTitle">Review Complaint</h3>
+        <button type="button" class="modal-close" id="closeAdminModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div id="adminModalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

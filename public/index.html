@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicConnect — Community Issue Reporting & Resolution Tracking</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-icon">CC</span>
+        <span>CivicConnect</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/#workflow" class="btn btn-outline btn-sm">Workflow</a>
+        <a href="/#community-feed" class="btn btn-outline btn-sm">Live Reports</a>
+        <a href="/login.html" class="btn btn-primary btn-sm" id="navAuthBtn">Login / Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">VTU Societal Project • BCS308P1 • Sahyadri College of Engineering &amp; Management</span>
+        <h1>Report Local Civic Issues. Track Every Step to Resolution.</h1>
+        <p>
+          CivicConnect empowers residents to report damaged roads, overflowing garbage bins, water leakage,
+          blocked drainage, and broken streetlights with location details and photo evidence — while enabling
+          administrators to update statuses transparently.
+        </p>
+        <div class="hero-actions">
+          <a href="/login.html?tab=register" class="btn btn-primary" id="heroPrimaryBtn">Register as Resident</a>
+          <a href="/login.html" class="btn btn-outline" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.28);">Sign In (Resident / Admin)</a>
+        </div>
+      </div>
+
+      <div class="hero-stats-card">
+        <h3>Live Community Issue Tracker</h3>
+        <div class="stats-mini-grid">
+          <div class="stat-mini">
+            <div class="val" id="statTotal">--</div>
+            <div class="lbl">Total Reports</div>
+          </div>
+          <div class="stat-mini">
+            <div class="val" id="statPending" style="color: #fde68a;">--</div>
+            <div class="lbl">Pending Review</div>
+          </div>
+          <div class="stat-mini">
+            <div class="val" id="statProgress" style="color: #7dd3fc;">--</div>
+            <div class="lbl">In Progress</div>
+          </div>
+          <div class="stat-mini">
+            <div class="val" id="statResolved" style="color: #86efac;">--</div>
+            <div class="lbl">Resolved Issues</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="workflow">
+    <div class="container">
+      <div class="section-header">
+        <h2>CivicConnect — Complaint Reporting Workflow</h2>
+        <p>A transparent 5-stage process connecting residents and responsible authorities.</p>
+      </div>
+      <div class="workflow-grid">
+        <div class="workflow-step">
+          <span class="step-num">1</span>
+          <h4>Resident</h4>
+          <p>Register or log in securely to the portal.</p>
+        </div>
+        <div class="workflow-step">
+          <span class="step-num">2</span>
+          <h4>Report Issue</h4>
+          <p>Pick category, enter location, description &amp; photo.</p>
+        </div>
+        <div class="workflow-step">
+          <span class="step-num">3</span>
+          <h4>Submit Complaint</h4>
+          <p>Receive a unique tracking ID stored in SQLite.</p>
+        </div>
+        <div class="workflow-step">
+          <span class="step-num">4</span>
+          <h4>Admin Review</h4>
+          <p>Authorities inspect complaint details &amp; photos.</p>
+        </div>
+        <div class="workflow-step">
+          <span class="step-num">5</span>
+          <h4>Track Status</h4>
+          <p>Monitor Pending → In Progress → Resolved updates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Supported Civic Categories &amp; UN SDG Alignment</h2>
+        <p>Mapped to SDG 11 (Sustainable Cities), SDG 6 (Clean Water), SDG 9 (Infrastructure), and SDG 16 (Transparency).</p>
+      </div>
+      <div class="pill-grid" style="margin-bottom: 20px;">
+        <div class="category-card"><strong>Damaged Roads</strong><span>Potholes, broken pavements &amp; road cracks</span></div>
+        <div class="category-card"><strong>Garbage Overflow</strong><span>Uncollected bins &amp; street waste accumulation</span></div>
+        <div class="category-card"><strong>Water Leakage</strong><span>Burst pipes, leaking valves &amp; water wastage</span></div>
+        <div class="category-card"><strong>Blocked Drainage</strong><span>Clogged stormwater drains &amp; waterlogging</span></div>
+        <div class="category-card"><strong>Broken Streetlights</strong><span>Dark streets &amp; faulty public light poles</span></div>
+      </div>
+      <div class="sdg-strip">
+        <span class="sdg-badge">SDG 11: Sustainable Cities &amp; Communities</span>
+        <span class="sdg-badge">SDG 6: Clean Water &amp; Sanitation</span>
+        <span class="sdg-badge">SDG 9: Digital Infrastructure Innovation</span>
+        <span class="sdg-badge">SDG 16: Transparency &amp; Accountability</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="community-feed" style="padding-top: 8px;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Recent Community Reports</h2>
+        <p>Public transparency board showing active and resolved neighborhood issues.</p>
+      </div>
+      <div id="publicFeed" class="complaint-list"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>CivicConnect</strong> — Submitted by Sujan Nagekar, Abhishek Yadav, Rahul Rathod, Sagar G (CSE, Sahyadri College)</span>
+      <span>Powered by HTML, CSS, JavaScript, Node.js &amp; SQLite</span>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script>
+    (async function initLanding() {
+      try {
+        const user = await CivicAPI.getCurrentUser();
+        if (user) {
+          const target = user.role === 'admin' ? '/admin.html' : '/dashboard.html';
+          const btn = document.getElementById('navAuthBtn');
+          btn.textContent = user.role === 'admin' ? 'Open Admin Portal' : 'Open Dashboard';
+          btn.href = target;
+
+          const heroBtn = document.getElementById('heroPrimaryBtn');
+          heroBtn.textContent = user.role === 'admin' ? 'Go to Admin Portal' : 'Report / Track Issues';
+          heroBtn.href = target;
+        }
+
+        const stats = await CivicAPI.request('/api/stats');
+        document.getElementById('statTotal').textContent = stats.total;
+        document.getElementById('statPending').textContent = stats.pending;
+        document.getElementById('statProgress').textContent = stats.in_progress;
+        document.getElementById('statResolved').textContent = stats.resolved;
+
+        const data = await CivicAPI.request('/api/complaints?scope=community');
+        const feed = document.getElementById('publicFeed');
+        const items = (data.complaints || []).slice(0, 6);
+        if (items.length === 0) {
+          feed.innerHTML = '<div class="empty-state">No civic complaints submitted yet.</div>';
+          return;
+        }
+        feed.innerHTML = items.map((c) => `
+          <article class="complaint-card">
+            <div class="complaint-top">
+              <div>
+                <span class="tracking-code">${CivicAPI.escapeHtml(c.tracking_code)}</span>
+                <strong style="margin-left: 8px; font-size: 1.04rem;">${CivicAPI.escapeHtml(c.title)}</strong>
+              </div>
+              <div class="badge-group">
+                <span class="priority-badge ${CivicAPI.priorityClass(c.priority)}">${CivicAPI.escapeHtml(c.priority || 'Medium')} Priority</span>
+                <span class="status-badge status-${c.status.replace(/\s+/g, '-')}">${CivicAPI.escapeHtml(c.status)}</span>
+              </div>
+            </div>
+            <div class="complaint-meta">
+              <span><strong>Category:</strong> ${CivicAPI.escapeHtml(c.category)}</span>
+              <span><strong>Location:</strong> ${CivicAPI.escapeHtml(c.location)}</span>
+              <span><strong>Ward:</strong> ${CivicAPI.escapeHtml(c.reporter_ward)}</span>
+              <span><strong>Updated:</strong> ${CivicAPI.formatDate(c.updated_at)}</span>
+            </div>
+            <div class="complaint-body-row">
+              ${CivicAPI.renderCardPhotos(c)}
+              <p style="margin: 0; color: var(--text-muted); font-size: 0.93rem;">${CivicAPI.escapeHtml(c.description)}</p>
+            </div>
+            ${c.admin_remarks ? `<div style="background: var(--surface-alt); padding: 10px 12px; border-radius: 8px; font-size: 0.88rem;"><strong>Authority Update:</strong> ${CivicAPI.escapeHtml(c.admin_remarks)}</div>` : ''}
+          </article>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>

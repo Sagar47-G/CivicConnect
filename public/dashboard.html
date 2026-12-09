@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resident Portal — CivicConnect</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-icon">CC</span>
+        <span>CivicConnect</span>
+      </a>
+      <div class="nav-links">
+        <div class="nav-user">
+          <span id="userNameLabel">Loading...</span>
+          <span class="role-pill" id="userRolePill">Resident</span>
+        </div>
+        <a href="/admin.html" class="btn btn-outline btn-sm" id="adminPortalLink" style="display: none;">Admin Portal</a>
+        <button type="button" class="btn btn-outline btn-sm" id="changePasswordBtn">Change Password</button>
+        <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-body">
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="label">My Total Reports</div>
+        <div class="value" id="myTotal">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Pending</div>
+        <div class="value" id="myPending" style="color: var(--pending-text);">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">In Progress</div>
+        <div class="value" id="myProgress" style="color: var(--progress-text);">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Resolved</div>
+        <div class="value" id="myResolved" style="color: var(--resolved-text);">0</div>
+      </div>
+    </div>
+
+    <div class="dashboard-split">
+      <!-- Report New Issue Card -->
+      <section class="card">
+        <h2 style="margin: 0 0 6px; font-size: 1.25rem;">Report a Civic Issue</h2>
+        <p style="margin: 0 0 18px; color: var(--text-muted); font-size: 0.9rem;">
+          Provide clear details and an optional photograph to help authorities act quickly.
+        </p>
+
+        <div id="formAlert" class="alert"></div>
+
+        <form id="complaintForm" class="form-grid">
+          <div class="form-group">
+            <label for="issueCategory">Problem Category</label>
+            <select id="issueCategory" class="form-control" required>
+              <option value="">Select category...</option>
+              <option value="Damaged Roads">Damaged Roads</option>
+              <option value="Garbage Overflow">Garbage Overflow</option>
+              <option value="Water Leakage">Water Leakage</option>
+              <option value="Blocked Drainage">Blocked Drainage</option>
+              <option value="Broken Streetlights">Broken Streetlights</option>
+              <option value="Other Civic Issue">Other Civic Issue</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="issuePriority">Priority Level</label>
+            <select id="issuePriority" class="form-control" required>
+              <option value="Low">Low (Minor / Routine)</option>
+              <option value="Medium" selected>Medium (Standard)</option>
+              <option value="High">High (Urgent / Safety Risk)</option>
+              <option value="Critical">Critical (Emergency / Hazard)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="issueTitle">Issue Title</label>
+            <input type="text" id="issueTitle" class="form-control" minlength="5" maxlength="140" placeholder="e.g., Deep pothole near bus stop" required>
+          </div>
+
+          <div class="form-group">
+            <label for="issueLocation">Exact Location / Landmark</label>
+            <div class="input-with-btn">
+              <input type="text" id="issueLocation" class="form-control" minlength="4" maxlength="200" placeholder="e.g., NH-75 Service Road, Adyar" required>
+              <button type="button" class="btn btn-outline btn-sm" id="detectLocationBtn" title="Auto-fill using device GPS">Use My GPS</button>
+            </div>
+            <small id="locationHint" style="color: var(--text-muted); font-size: 0.8rem; display: none;"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="issueDescription">Detailed Description</label>
+            <textarea id="issueDescription" class="form-control" minlength="10" maxlength="2000" placeholder="Describe the severity and impact on residents..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="issuePhoto">Supporting Photograph (Optional, PNG/JPG/WEBP, max 5 MB)</label>
+            <input type="file" id="issuePhoto" class="form-control" accept="image/png,image/jpeg,image/webp">
+            <div id="photoPreviewBox" class="photo-preview-box" style="display: none;">
+              <img id="photoPreviewImg" alt="Complaint preview">
+              <div style="margin-top: 8px;">
+                <button type="button" class="btn btn-outline btn-sm" id="clearPhotoBtn">Remove Photo</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitComplaintBtn">Submit Complaint</button>
+        </form>
+      </section>
+
+      <!-- Track Complaints Card -->
+      <section>
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab active" data-scope="mine">My Submitted Complaints</button>
+          <button type="button" class="sub-tab" data-scope="community">All Community Reports</button>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="searchInput" class="form-control" placeholder="Search tracking ID, title, or location...">
+          <select id="statusFilter" class="form-control">
+            <option value="">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+          <select id="categoryFilter" class="form-control">
+            <option value="">All Categories</option>
+            <option value="Damaged Roads">Damaged Roads</option>
+            <option value="Garbage Overflow">Garbage Overflow</option>
+            <option value="Water Leakage">Water Leakage</option>
+            <option value="Blocked Drainage">Blocked Drainage</option>
+            <option value="Broken Streetlights">Broken Streetlights</option>
+            <option value="Other Civic Issue">Other Civic Issue</option>
+          </select>
+          <select id="priorityFilter" class="form-control">
+            <option value="">All Priorities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <select id="sortFilter" class="form-control">
+            <option value="priority">Sort: Priority (High → Low)</option>
+            <option value="newest">Sort: Newest First</option>
+          </select>
+        </div>
+
+        <div id="complaintsContainer" class="complaint-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Complaint Detail & Tracking Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Complaint Details</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
